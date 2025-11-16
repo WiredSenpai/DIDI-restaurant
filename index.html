@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIDI Restaurant</title>
+  <style>
+     :root {
+      --primary: #7a3b00;
+      --secondary: #d67a00;
+      --secondary-light:#FFD8A6;
+      --accent: #ffcc00;
+      --light: #fff7ee;
+      --dark: #2a1a0a;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      position: fixed;
+      box-sizing: border-box;
+      top: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      z-index: 1000;
+    }
+    @media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+
+    
+
+    nav img {
+      width: 100px;
+      
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1529042410759-befb1204b468') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      top: 0;
+      left: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+      max-width: 800px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .btn-primary {
+      padding: 12px 28px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+    }
+
+    /* ABOUT US */
+    .about {
+      padding: 80px 20px;
+      text-align: center;
+      background: white;
+    }
+
+    .about h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+
+    /* FOOD GALLERY */
+    .gallery {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .gallery h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .grid img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .grid img:hover {
+      transform: scale(1.03);
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      color: white;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 2000;
+    }
+    .floating-wa:hover {
+      transform: scale(1.1);
+    }
+    /* Specials Section */
+    .specials {
+      padding: 80px 20px;
+      text-align: center;
+      background: #fff;
+    }
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .special-item img {
+      width: 100%;
+      border-radius: 14px;
+      height: 250px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .special-item h3 {
+      margin-top: 15px;
+      color: var(--primary);
+    }
+
+    /* Location */
+    .location {
+      padding: 80px 20px;
+      background: var(--secondary-light);
+      text-align: center;
+    }
+    .map-container {
+      margin-top: 30px;
+    }
+
+    /* Smooth Scroll Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Footer Styling */
+  .footer {
+    background: #7a3b00;
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+  }
+  .footer-logo img {
+    width: 80px;
+    margin-top: 15px;
+  }
+  .social-icons {
+    margin-bottom: 20px;
+  }
+  .social-icons .icon {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 26px;
+    margin: 0 12px;
+    color: #f4c430;
+    transition: 0.3s ease;
+  }
+  .social-icons .icon:hover {
+    color: white;
+    transform: scale(1.2);
+  }
+  .hours p {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  /* Mobile Responsive Footer */
+  @media(max-width: 600px) {
+    .social-icons .icon {
+      font-size: 22px;
+      margin: 0 10px;
+    }
+    .footer-logo img {
+      width: 80px;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <img src="images/logo.jpeg" alt="DIDI Logo">
+   <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+
+ 
+    
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>DIDI  with us— Where Flavor Lives</h1>
+      <a href="menu.html" class="btn-primary">See Full Menu</a>
+    </div>
+  </section>
+
+  <!-- Abot cards css========================================= -->
+<style>
+    /* Container: horizontal layout */
+.about-cards {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin: 40px 0;
+  padding: 10px;
+  flex-wrap: wrap; /* prevents overflow on small screens */
+}
+
+/* Card */
+.about-card {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 20%;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: 0.35s ease;
+  cursor: pointer;
+}
+
+/* Hover animation */
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* Image */
+.about-card img {
+  width: 90%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+/* Text */
+.about-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #222;
+}
+
+.about-card p {
+  text-align: center;
+  color: #555;
+  font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-card {
+    width: 100%;
+  }
+}
+
+</style>
+
+
+  <!-- ABOUT US -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>DIDI is a vibrant culinary experience that blends creativity, passion, and culture. Our mission is to serve meals that bring people together — warm, fresh, and unforgettable. Whether you're dining in or ordering from home, we deliver flavor with every bite.</p>
+      </div>
+  <section class="about-cards">
+  
+  <div class="about-card">
+    <img src="images/African cuisine.jpg" alt="African Cuisine" />
+    <div class="text">
+      <h3>African Cuisine</h3>
+      <p>Authentic African flavors crafted with passion and heritage.</p>
+    </div>
+  </div>
+
+  <div class="about-card">
+    <img src="images/Waiter.jpg" alt="Fast Service" />
+    <div class="text">
+      <h3>Fast Service</h3>
+      <p>Your orders are prepared quickly without compromising taste.</p>
+    </div>
+  </div>
+
+  <div class="about-card">
+    <img src="images/Delivery.jpg" alt="Delivery Option" />
+    <div class="text">
+      <h3>Delivery Option</h3>
+      <p>Fresh, hot meals delivered straight to your doorstep.</p>
+    </div>
+  </div>
+  <div class="about-card">
+    <img src="images/food (11).jpg" alt="Great Taste" />
+    <div class="text">
+      <h3>Great Taste</h3>
+      <p>Experience bold, unforgettable flavors crafted by our chefs.</p>
+    </div>
+  </div>
+  </section>
+</section>
+<!-- GALLERY --================================================= -->
+
+<!-- GALLERY CSS -->
+ <style>
+ .signature-carousel {
+  width: 100%;
+  overflow: hidden;
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  transition: transform 0.8s ease;
+  position: relative;
+  will-change: transform;
+}
+
+.carousel-item {
+  flex: 0 0 300px;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  opacity: 0.6;
+  transform: scale(0.8);
+}
+
+.carousel-item.active {
+  flex: 0 0 450px;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.carousel-item img {
+  display: block;
+  width: 200px;   /* or your custom width */
+  height: 150px;  /* keep same height for smoothness */
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .carousel-item {
+    flex: 0 0 180px;
+  }
+  .carousel-item.active {
+    flex: 0 0 260px;
+  }
+  .carousel-item img {
+    height: 220px;
+  }
+}
+
+
+</style>
+
+  <!-- GALLERY HTML ===================== -->
+ <section class="signature-carousel">
+  <div class="carousel-track">
+
+    <div class="carousel-item">
+      <img src="images/food (1).jpg" alt="Dish 1">
+    </div>
+
+    <div class="carousel-item">
+      <img src="images/food (2).jpg" alt="Dish 2">
+    </div>
+
+    <div class="carousel-item">
+      <img src="images/food (3).jpg" alt="Dish 3">
+    </div>
+
+    <div class="carousel-item">
+      <img src="images/food (4).jpg" alt="Dish 4">
+    </div>
+
+  </div>
+</section>
+
+
+
+
+  <!-- SPECIALS SECTION -->
+  <section class="specials" id="specials">
+    <h2>Today's Specials</h2>
+    <div class="specials-grid">
+      <div class="special-item fade-up">
+        <img src="images/food (4).jpg" alt="Special Dish 1" />
+        <h3>Chef's Flame-Grilled Chicken</h3>
+        <p>Served with a rich, smoky sauce and fresh sides.</p>
+      </div>
+      <div class="special-item fade-up">
+        <img src="images/food (6).jpg" alt="Special Dish 2" />
+        <h3>Signature Beef Stew</h3>
+        <p>Slow cooked for tender perfection with bold flavors.</p>
+      </div>
+      <div class="special-item fade-up">
+        <img src="images/food (10).jpg" alt="Special Dish 3" />
+        <h3>Golden Fried Fish Plate</h3>
+        <p>Crispy, golden, and served with fresh salad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating button  ========================================== -->
+
+  <a href="https://wa.me/123456789" class="floating-wa"><svg width="28" height="28" viewBox="0 0 32 32" fill="white">
+  <path d="M16.001 3.2c-7.063 0-12.8 5.737-12.8 12.8 0 2.259.589 4.464 1.707 6.4L3.2 28.8l6.621-1.707a12.725 12.725 0 006.18 1.6h.001c7.063 0 12.8-5.737 12.8-12.8s-5.737-12.8-12.8-12.8zm0 23.04a10.17 10.17 0 01-5.184-1.421l-.371-.219-3.929 1.013 1.045-3.827-.243-.394a10.16 10.16 0 01-1.6-5.547c0-5.609 4.566-10.176 10.176-10.176 5.609 0 10.176 4.566 10.176 10.176 0 5.609-4.566 10.176-10.176 10.176zm5.547-8.149c-.305-.152-1.806-.89-2.086-.992-.279-.102-.483-.152-.686.152-.203.305-.788.992-.967 1.195-.178.203-.356.229-.661.076-.305-.152-1.286-.474-2.449-1.51-.904-.806-1.515-1.803-1.693-2.107-.178-.305-.019-.469.134-.621.138-.137.305-.356.457-.534.152-.178.203-.305.305-.508.102-.203.051-.381-.025-.534-.076-.152-.686-1.654-.94-2.266-.247-.594-.497-.513-.686-.522l-.586-.01c-.203 0-.534.076-.813.381s-1.067 1.043-1.067 2.54 1.093 2.944 1.246 3.147c.152.203 2.152 3.287 5.215 4.611.729.315 1.297.503 1.739.643.73.233 1.394.2 1.917.121.584-.087 1.806-.738 2.063-1.451.254-.712.254-1.321.178-1.451-.076-.127-.279-.203-.584-.356z"/>
+</svg>
+</a>
+  <script>
+    const faders = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    faders.forEach(el => observer.observe(el));
+  </script>
+
+  <!-- Footer -->
+
+  <section class="visit-section">
+  <div class="container">
+
+    <div class="title-box">
+      <h3>Visit Us</h3>
+      <p>We’d love to serve you</p>
+    </div>
+
+    <div class="content-grid">
+
+      <!-- Contact Information -->
+      <div class="contact-box">
+        <h4>Contact Information</h4>
+
+        <div class="info-list">
+
+          <!-- Address -->
+          <p class="info-item">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5 9 6.343 9 8s1.343 3 3 3z"/>
+              <path d="M12 22s8-8.5 8-14a8 8 0 10-16 0c0 5.5 8 14 8 14z"/>
+            </svg>
+            <span id="restaurant-address">04 Rink street, central, Gqeberha</span>
+          </p>
+
+          <!-- Phone -->
+          <p class="info-item">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M3 5a2 2 0 012-2h1.28a2 2 0 011.94 1.53l.72 2.88a2 2 0 01-.48 1.86l-1.07 1.07a16 16 0 007.07 7.07l1.07-1.07a2 2 0 011.86-.48l2.88.72A2 2 0 0121 17.72V19a2 2 0 01-2 2h-1C9.82 21 3 14.18 3 6V5z"/>
+            </svg>
+            <span id="restaurant-phone">(555) 123-4567</span>
+          </p>
+
+          <!-- Hours -->
+          <p class="info-item">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M12 6v6l4 2"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+            Mon–Sun: 11:00 AM – 10:00 PM
+          </p>
+
+        </div>
+      </div>
+
+      <!-- Social Media -->
+      <div class="social-box">
+        <h4>Follow Us</h4>
+
+        <div class="social-row">
+          
+          <!-- Facebook -->
+          <a href="#" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 12a10 10 0 10-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.7l-.4 3h-2.3v7A10 10 0 0022 12z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a href="#" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1.5"/>
+            </svg>
+          </a>
+
+          <!-- Twitter -->
+          <a href="#" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M22.46 6c-.77.35-1.6.58-2.46.69A4.28 4.28 0 0021.86 4a8.4 8.4 0 01-2.7 1 4.23 4.23 0 00-7.2 3.86A12 12 0 013 4.8a4.22 4.22 0 001.31 5.63c-.67-.02-1.3-.2-1.86-.5v.05a4.24 4.24 0 003.39 4.14 4.3 4.3 0 01-1.9.07 4.24 4.24 0 003.95 2.93A8.5 8.5 0 012 19.54a12 12 0 006.29 1.84c7.55 0 11.68-6.31 11.68-11.78v-.54A8.6 8.6 0 0022.46 6z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+  <!-- Footer css ====================================================== -->
+<style>
+
+/* Section Layout */
+.visit-section {
+  padding: 80px 0;
+  background: #fafafa;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* Title */
+.title-box {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.title-box h3 {
+  font-size: 32px;
+  font-weight: bold;
+  color: #333;
+}
+
+.title-box p {
+  color: #777;
+  margin-top: 5px;
+}
+
+/* Grid Layout */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+@media(max-width: 768px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact Info */
+.contact-box h4,
+.social-box h4 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: #444;
+}
+
+.icon {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #ff7a00;
+  stroke-width: 2;
+  margin-right: 12px;
+}
+
+/* Social Icons */
+.social-row {
+  display: flex;
+  gap: 18px;
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  background: #ffe9d6;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.25s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.social-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #ff7a00;
+  stroke: none;
+}
+
+.social-icon:hover {
+  background: #ffdab7;
+  transform: scale(1.15);
+}
+  </style>
+
+
+  
+<!-- CAROUSEL JS =============================================================================================== -->
+<script>
+(async function() {
+  const container = document.querySelector('.signature-carousel');
+  const track = document.querySelector('.carousel-track');
+
+  // Auto-slide interval (ms)
+  const INTERVAL = 3000;
+
+  // Helper: wait until all images inside the track are loaded
+  async function waitForImages() {
+    const imgs = Array.from(track.querySelectorAll('img'));
+    await Promise.all(imgs.map(img => {
+      if (img.complete && img.naturalWidth !== 0) return Promise.resolve();
+      return new Promise(res => { img.onload = img.onerror = res; });
+    }));
+  }
+
+  // Read numeric gap from computed style (fallback to 20)
+  function readGap() {
+    const style = window.getComputedStyle(track);
+    // use CSS gap (works for flex/grid), fallback to 20
+    const gapVal = style.getPropertyValue('gap') || style.getPropertyValue('column-gap') || '20px';
+    return parseFloat(gapVal) || 20;
+  }
+
+  // Rebuild items list (handles dynamic additions/removals)
+  function getItems() {
+    return Array.from(track.querySelectorAll('.carousel-item'));
+  }
+
+  let items = getItems();
+  let current = 0;
+  let autoSlideTimer = null;
+
+  // Center the current item
+  function updateCarousel() {
+    items = getItems();
+    if (!container || items.length === 0) return;
+
+    // clamp current to valid range
+    if (current >= items.length) current = 0;
+    if (current < 0) current = items.length - 1;
+
+    // Add/Remove active class
+    items.forEach((it, i) => it.classList.toggle('active', i === current));
+
+    const gap = readGap();
+
+    // compute left width before current
+    let leftWidth = 0;
+    for (let i = 0; i < current; i++) {
+      leftWidth += items[i].offsetWidth + gap;
+    }
+
+    const activeWidth = items[current].offsetWidth;
+    const containerCenter = container.clientWidth / 2;
+    const activeHalf = activeWidth / 2;
+
+    // compute translate such that the active item center aligns with container center
+    const translateX = containerCenter - activeHalf - leftWidth;
+
+    // apply transform
+    track.style.transition = 'transform 0.8s ease';
+    track.style.transform = `translateX(${translateX}px)`;
+  }
+
+  // move to next slide
+  function nextSlide() {
+    items = getItems();
+    if (items.length <= 1) return;
+    current = (current + 1) % items.length;
+    updateCarousel();
+  }
+
+  // start auto sliding (clears any existing timer)
+  function startAutoSlide() {
+    stopAutoSlide();
+    autoSlideTimer = setInterval(nextSlide, INTERVAL);
+  }
+
+  function stopAutoSlide() {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  }
+
+  // Observe DOM changes inside track to handle dynamic adds/removes
+  const observer = new MutationObserver(mutations => {
+    let changed = false;
+    for (const m of mutations) {
+      if (m.type === 'childList') { changed = true; break; }
+    }
+    if (changed) {
+      items = getItems();
+      // ensure current is within bounds
+      if (current >= items.length) current = 0;
+      // recalc after a tiny delay to let layout settle
+      requestAnimationFrame(() => requestAnimationFrame(updateCarousel));
+    }
+  });
+
+  // Recalculate on resize (debounced)
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      updateCarousel();
+    }, 80);
+  });
+
+  // Pause autoplay on pointer down (touch/drag) and resume on release
+  let pointerDown = false;
+  track.addEventListener('pointerdown', () => { pointerDown = true; stopAutoSlide(); }, {passive:true});
+  window.addEventListener('pointerup', () => { if (pointerDown) { pointerDown = false; startAutoSlide(); } }, {passive:true});
+
+  // Initialize: wait for images, then observe and start
+  await waitForImages();
+  items = getItems();
+  observer.observe(track, { childList: true, subtree: false });
+  updateCarousel();
+  startAutoSlide();
+
+  // Expose a simple API if you want to control externally
+  window.__DIDI_CAROUSEL = {
+    next: () => { nextSlide(); },
+    prev: () => { items = getItems(); current = (current - 1 + items.length) % items.length; updateCarousel(); },
+    goTo: (i) => { items = getItems(); if (i>=0 && i<items.length) { current = i; updateCarousel(); } },
+    restart: () => { startAutoSlide(); }
+  };
+})();
+</script>
+
+
+</body>
+</html>
+
